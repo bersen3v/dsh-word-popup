@@ -3,9 +3,8 @@
 Hover any English word in DeepSeek Harness → instant Russian translation and a Russian
 explanation from a local SQLite dictionary. No tokens, no network on hover.
 
-This is the client half only. The optional local dictionary server and its build tools
-live in [`../dict`](../dict/README.md); without them the plugin falls back to an online
-translation API. Install instructions: [main README](../README.md).
+This is the client half only. The dictionary server and the build tools live one level up
+in the repository — see the [main README](../README.md).
 
 ## Install
 
