@@ -21,5 +21,9 @@ python3 "$HERE/build-dict.py" "$SRC"
 python3 "$HERE/dict-maintenance.py"                 # ru_def column, examples, lemmas, curated rows
 python3 "$HERE/dict-maintenance.py" --curated-only  # keep the hand-written rows in sync
 
-echo "done. Start the server with ./install.sh (repo root) or ./install-dict.sh (in dict/),"
+if [ -f "$HERE/install-dict.sh" ]; then
+  echo "done. Start the server with $HERE/install-dict.sh"
+else
+  echo "done. Start the server with $HERE/install.sh"
+fi
 echo "or restart it where it already runs: launchctl kickstart -k gui/$(id -u)/tech.bersenev.dsh-dict"

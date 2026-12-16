@@ -108,7 +108,9 @@ async function prefetch(words){
 async function lookup(word){
   if (mem.has(word)) return mem.get(word);
   const disk = fromDisk(word);
-  if (disk) { mem.set(word, disk); return disk; }
+  // A record cached from the online fallback must not hide a local dictionary that
+  // was installed later: ask the server once more before trusting the old answer.
+  if (disk && disk.src !== 'online'){ mem.set(word, disk); return disk; }
 
   // local first — this is the instant, zero-token path
   try {
@@ -120,6 +122,8 @@ async function lookup(word){
       return rec;
     }
   } catch {}
+
+  if (disk){ mem.set(word, disk); return disk; }
 
   if (STOPWORDS.has(word)){
     const rec = { ru: '', ipa: '', def: '', ex: '', pos: '', lemma: '', ru_def: '', src: 'stopword' };
