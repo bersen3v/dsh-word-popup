@@ -1,7 +1,9 @@
 # dsh-word-popup
 
 Hover any English word in a **DeepSeek Harness** chat and read its Russian translation
-right there — no copying into a translator, no API tokens, no network call on hover.
+right there — no copying into a translator, no API tokens. With the optional local
+dictionary installed, hovering makes no network call at all; without it, lookups go to an
+online translation API.
 
 The plugin is a *bundle*, so it appears on the harness **Plugins** page as **Word popup**
 with its own on/off switch.
@@ -12,7 +14,8 @@ Hover  →  (the|word under the pointer)  →  popup: перевод · IPA · d
 
 ## Install
 
-Requires DeepSeek Harness 0.2.x with the `dsh` CLI.
+Requires DeepSeek Harness 0.2.x. The `dsh` CLI ships inside the app; `install.sh` finds it,
+and uses `PATH` if you have `dsh` there.
 
 ```sh
 git clone https://github.com/bersen3v/dsh-word-popup.git
@@ -29,11 +32,14 @@ The script copies the bundle out of the clone into
 `dsh plugin --profile <name> add <dir>`. Keeping the live copy outside the clone means a
 `git pull` never breaks a running app.
 
-If you prefer doing it by hand:
+If you prefer doing it by hand — the CLI ships inside the app, so either put
+`/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin` on your `PATH` or
+call it by the full path:
 
 ```sh
-dsh plugin --profile desktop remove dsh-word-popup
-dsh plugin --profile desktop add ./dsh-word-popup
+DSH="/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"
+"$DSH" plugin --profile desktop remove dsh-word-popup
+"$DSH" plugin --profile desktop add ~/Library/Application\ Support/dsh-wordpopup/plugin
 ```
 
 Remove first, add second: `plugin add` over an already installed plain dependency keeps
@@ -53,8 +59,8 @@ dictionary definition and an example sentence, and it never leaves the machine.
 Install it later whenever you want:
 
 ```sh
-./dict/install-dict.sh    # copies the server, starts it at login, ~1.5 GB + a few minutes to build
-./dict/build-dict.sh      # builds dict.sqlite3 from the Wiktionary extract
+./dict/install-dict.sh    # copies the server, starts it at login
+./dict/build-dict.sh      # builds dict.sqlite3 from the Wiktionary extract (~1.5 GB of temp disk, a few minutes)
 ```
 
 The plugin picks the local dictionary up on the next hover — no restart. The status card
@@ -88,7 +94,8 @@ Switch **Word popup** off on the Plugins page and restart the app — the hover 
 package stays installed. To remove it completely:
 
 ```sh
-dsh plugin --profile desktop remove dsh-word-popup
+DSH="/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"
+"$DSH" plugin --profile desktop remove dsh-word-popup
 launchctl unload ~/Library/LaunchAgents/tech.bersenev.dsh-dict.plist   # only if dict/ is installed
 ```
 

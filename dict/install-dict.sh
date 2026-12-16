@@ -6,8 +6,8 @@
 #
 # The server holds no dictionary of its own: build dict.sqlite3 first with
 # ./build-dict.sh (a few minutes, ~1.5 GB of temporary disk). Without that file
-# the server starts and answers 500s, and the plugin falls back to the online
-# translation path — nothing breaks.
+# the server exits with "dictionary not found" and nothing listens — the plugin
+# then keeps using the online translation path, so nothing breaks.
 set -e
 
 SRC="$(cd "$(dirname "$0")" && pwd)"

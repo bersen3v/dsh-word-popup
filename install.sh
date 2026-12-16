@@ -33,9 +33,10 @@ cp -R "$SRC/dsh-word-popup" "$DST/plugin"
 echo "bundle copied to: $DST/plugin"
 
 if [ -z "$DSH" ] || [ ! -x "$DSH" ]; then
-  echo "dsh CLI not found. Install the bundle by hand:"
-  echo "  dsh plugin --profile <name> remove dsh-word-popup"
-  echo "  dsh plugin --profile <name> add \"$DST/plugin\""
+  echo "dsh CLI not found. It ships inside the app — use the full path or put it on PATH:"
+  echo "  DSH=\"/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh\""
+  echo "  \"\$DSH\" plugin --profile <name> remove dsh-word-popup"
+  echo "  \"\$DSH\" plugin --profile <name> add \"$DST/plugin\""
   exit 0
 fi
 

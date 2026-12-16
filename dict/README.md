@@ -8,13 +8,18 @@ IPA, definitions, examples and Russian translations, plus a tiny HTTP server on
 ## Build and install
 
 ```sh
-./build-dict.sh          # Wiktionary (kaikki.org) -> dict.sqlite3 + curated rows
 ./install-dict.sh        # copy the server, start it at login (macOS launchd)
+./build-dict.sh          # Wiktionary (kaikki.org) -> dict.sqlite3 + curated rows
 curl -s http://127.0.0.1:8791/health
 ```
 
 `build-dict.sh` downloads a ~1 GB Wiktionary extract into `/tmp/kaikki-en.jsonl.gz` unless
 you pass a local path as the first argument. Total time: a few minutes.
+
+Until the database exists nothing listens on the port: `dict-server.py` exits with
+`dictionary not found: … (run build-dict.py first)`, and the plugin keeps using the online
+path. The launchd agent has `KeepAlive` on, so it starts serving as soon as the file
+appears.
 
 Everything lives in `~/Library/Application Support/dsh-wordpopup/`:
 
@@ -29,10 +34,18 @@ Everything lives in `~/Library/Application Support/dsh-wordpopup/`:
 ## Endpoints
 
 ```
-GET /health              -> {"ok": true, "words": 131000, "db": "..."}
+GET /health              -> {"ok": true, "entries": 131677, "explained": 134178, "hints": 260, "db": "..."}
 GET /lookup?w=word       -> {"word": {"ru": "...", "ipa": "...", "def": "...", ...}}
-GET /gloss?w=word        -> {"word": {"ru_def": "...", "ru_def_src": "mt|curated"}}
+GET /gloss?w=word        -> {"word": {"ru_def": "...", "ru_def_src": "gloss|mt|hint"}}
 ```
+
+`ru_def_src` says where the Russian explanation came from: `gloss` — translated from the
+Wiktionary definition and cached, `mt` — machine-translated on demand, `hint` — taken from
+the hand-written table for very common words.
+
+`entries` counts dictionary rows with a Russian translation, `explained` counts rows that
+already have a Russian explanation of the definition, `hints` counts the ones answered from
+the curated hint table instead of machine translation.
 
 `/gloss` explains the definition in Russian and caches the result in the database, so the
 second request for the same word costs nothing.
