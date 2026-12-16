@@ -135,7 +135,9 @@ async function lookup(word){
   const rec = await remoteLookup(word);
   rec.src = 'online';
   mem.set(word, rec);
-  if (rec.ru) toDisk(word, rec);
+  // Cache empty answers too: they no longer short-circuit in memory, and without a
+  // disk record every hover would ask the translation API again.
+  toDisk(word, rec);
   return rec;
 }
 
