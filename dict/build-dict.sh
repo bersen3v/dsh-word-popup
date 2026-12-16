@@ -8,6 +8,10 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 SRC="${1:-/tmp/kaikki-en.jsonl.gz}"
 URL="https://kaikki.org/dictionary/English/kaikki.org-dictionary-English.jsonl.gz"
 
+# The build writes into the harness data directory, which may not exist yet on a
+# fresh machine — the order of build and install must not matter.
+mkdir -p "$HOME/Library/Application Support/dsh-wordpopup"
+
 if [ ! -f "$SRC" ]; then
   echo "downloading $URL"
   curl -L --fail -o "$SRC" "$URL"
@@ -17,4 +21,5 @@ python3 "$HERE/build-dict.py" "$SRC"
 python3 "$HERE/dict-maintenance.py"                 # ru_def column, examples, lemmas, curated rows
 python3 "$HERE/dict-maintenance.py" --curated-only  # keep the hand-written rows in sync
 
-echo "done. Start the server with ./install.sh (or launchctl kickstart)."
+echo "done. Start the server with ./install.sh (repo root) or ./install-dict.sh (in dict/),"
+echo "or restart it where it already runs: launchctl kickstart -k gui/$(id -u)/tech.bersenev.dsh-dict"

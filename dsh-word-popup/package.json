@@ -1,7 +1,7 @@
 {
   "name": "dsh-word-popup",
   "version": "0.3.0",
-  "description": "Hover any English word in DeepSeek Harness and see an instant Russian translation, explanation and example — from a local dictionary, no tokens, no network.",
+  "description": "Hover any English word in DeepSeek Harness and see a Russian translation, explanation and example — from a local dictionary, with an online fallback, no tokens.",
   "keywords": ["deepseek-harness", "dsh-plugin", "translation", "dictionary", "english", "russian", "tooltip"],
   "type": "module",
   "main": "lib/index.js",
