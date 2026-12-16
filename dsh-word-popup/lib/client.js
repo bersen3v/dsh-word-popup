@@ -187,7 +187,9 @@ function WordPopupCard(props){
     cardRow('Dictionary server', status),
     health.state === 'up' ? cardRow('Headwords', health.entries.toLocaleString('en-US') + ' with a Russian translation') : null,
     health.state === 'up' ? cardRow('Explanations', health.explained.toLocaleString('en-US') + ' rows (' + health.hints + ' written by hand, the rest translated from Wiktionary definitions)') : null,
-    cardRow('Lookup', 'local SQLite, about 0.5 ms, no network, no tokens'),
+    health.state === 'up'
+      ? cardRow('Lookup', 'local SQLite, about 0.5 ms, no network, no tokens')
+      : cardRow('Lookup', 'online fallback (MyMemory, dictionaryapi.dev) until the local dictionary runs'),
     cardRow('Hover', 'caret API + CSS highlight, the page is never rewritten'),
     cardRow('Turn off', 'switch Word popup off on this page in Plugins, then restart the app'),
   ].filter(Boolean);

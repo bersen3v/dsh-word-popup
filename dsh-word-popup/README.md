@@ -31,13 +31,13 @@ The script copies this package out of the clone into the harness data directory
 `dsh plugin --profile <name> add <dir>`. Keeping the live copy outside the clone means a
 `git pull` never leaves a profile pointing at a half-updated package.
 
-Doing it by hand, with the CLI that ships inside the app
-(`/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh`, or just
-`dsh` if it is on your `PATH`):
+Doing it by hand, with the CLI that ships inside the app (`dsh` is usually **not** on your
+`PATH`, so set it once):
 
 ```sh
-dsh plugin --profile desktop remove dsh-word-popup
-dsh plugin --profile desktop add ~/Library/Application\ Support/dsh-wordpopup/plugin
+DSH="/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"
+"$DSH" plugin --profile desktop remove dsh-word-popup
+"$DSH" plugin --profile desktop add "$HOME/Library/Application Support/dsh-wordpopup/plugin"
 ```
 
 Remove first, add second: `plugin add` over an already installed plain dependency keeps the
