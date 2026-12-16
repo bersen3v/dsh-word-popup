@@ -1,0 +1,7 @@
+# Bundle patch: the one Loader row this plugin contributes.
+# Installing the package as a bundle (Plugins → Add plugin, or `dsh plugin add`)
+# selects this patch and puts the row on the Plugins page, where it can be
+# switched on and off.
+- insert:
+    - id: word-popup
+      name: dsh-word-popup

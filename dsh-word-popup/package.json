@@ -1,0 +1,26 @@
+{
+  "name": "dsh-word-popup",
+  "version": "0.3.0",
+  "description": "Hover any English word in DeepSeek Harness and see an instant Russian translation, explanation and example — from a local dictionary, no tokens, no network.",
+  "keywords": ["deepseek-harness", "dsh-plugin", "translation", "dictionary", "english", "russian", "tooltip"],
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  },
+  "files": ["lib", "cordis.patch.yml", "locale/*.json", "icon.svg", "README.md"],
+  "license": "MIT"
+}
